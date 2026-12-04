@@ -10,12 +10,13 @@ Every total it reports (core, shipped default, lean start, each fully kitted
 path) carries its edition's correction toward SillyTavern's own counter
 (TOKEN_CORRECTION: 152 fewer for the full edition, about 482 more for the Chibi
 Edition), and the fully kitted paths are held against the budget that way:
-7,500 for the full edition, 4,200 for the Chibi Edition. The 👹 jailbreak paths
+7,500 for the full edition, 4,300 for the Chibi Edition. The 👹 jailbreak paths
 (and the Text Completions Micro jailbreak) are listed but never fail the budget:
 they are imported from Realistic Frankenstein and stay exactly as they are.
 A fully kitted path is the shared base with one plan, one model patch and one
-Reduce Reasoning entry (the plain note or the Gemini 4 HNC Thinking Leash, the
-costlier one), since a config picks one of each of those.
+Reduce Reasoning entry (Douyin Edition, Legacy Edition, MiniMax M4 or
+IReallyDon'tCare's Reduce Reasoning, the costlier one), since a config picks
+one of each of those.
 
 Usage: python3 tools/aria_budget.py [preset.json ...]   (no arguments: the four Base presets, see default_presets())
 """
@@ -26,8 +27,9 @@ import sys
 from pathlib import Path
 
 BUDGET = 7500
-CHIBI_BUDGET = 4200            # 2026-11-25, for the spacey layout (4,150 from earlier that day for the 🩹 GLM 5.4 patch, the author's
-                               # call; 4,000 from 2026-11-19; 3,550 before the Chibi correction)
+CHIBI_BUDGET = 4300            # 2026-12-04, for round eighteen's GLM 5.4 Words and Grip lines (the author's call);
+                               # 4,200 on 2026-11-25 for the spacey layout (4,150 from earlier that day for the 🩹 GLM 5.4
+                               # patch, the author's call; 4,000 from 2026-11-19; 3,550 before the Chibi correction)
 # SillyTavern's own counter (the number next to "Total Tokens:" in the prompt list, with the card and memory toggles off) against
 # characters / 4, the author's readings: the full edition's largest Chat Completions path showed 7,264 where characters / 4 gave
 # 7,498, so 234 fewer (2026-11-16); the Chibi Edition shows about 450 more (2026-11-19), its compressed wording packing more tokens
@@ -291,10 +293,10 @@ def analyse_cc(preset, filename=''):
     skip_all_on = by_prefix('🌳', '🌿') | twin_ids | plan_ids
     skip_all_on |= {'enhanceDefinitions'} | patches
     all_on = {row['identifier'] for row in order} - skip_all_on
-    # The Reduce Reasoning entries (the plain note and, since 2026-11-21, the Gemini 4 HNC Thinking Leash) are alternatives too:
-    # a config runs one of them, so a sized path holds the one that costs more over the shared base with the Logic Core. The
-    # wiring and cache checks below keep every entry ON, both of these included, as they always did.
-    reduce_ids = {pid for pid in all_on if name[pid].startswith('Reduce Reasoning')}
+    # The Reduce Reasoning entries (Douyin Edition, Legacy Edition, MiniMax M4 and IReallyDon'tCare's Reduce Reasoning) are
+    # alternatives too: a config runs one of them, so a sized path holds the one that costs more over the shared base with the
+    # Logic Core. The wiring and cache checks below keep every entry ON, all of these included, as they always did.
+    reduce_ids = {pid for pid in all_on if 'Reduce Reasoning' in name[pid]}
     first_lc = min(lc_ids - twin_ids, key=lambda pid: name[pid], default=None)
 
     def reduce_cost(rid):
@@ -359,8 +361,8 @@ def analyse_cc(preset, filename=''):
     raw_all = '\n'.join(p.get('content') or '' for p in preset['prompts'] if p['identifier'] not in jb_ids)
     wiring, setters = wiring_errors(named, main_text, raw_all)
     errors += wiring
-    # The same wiring check over every Logic Core shape: each 🏷️ tags entry on its own (the <thinking> one and the Gemini 4
-    # family of models <thought> one) or none, normal and Impersonate, each model patch, the assistant Logic Core, its system-role twin,
+    # The same wiring check over every Logic Core shape: each 🏷️ tags entry on its own (the <thinking> one) or none, normal and
+    # Impersonate, each model patch, the assistant Logic Core, its system-role twin,
     # or neither. With a tags entry on nothing may name <logic_core>: the plan opens on the fence tag, and a second tag there
     # is what models copied. The jailbreak entries stay out: their imported text names Realistic Frankenstein's tags and
     # helper variables, which ARIA does not define.
