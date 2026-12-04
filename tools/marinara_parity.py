@@ -11,7 +11,7 @@ What it checks:
      section a choice gates is enabled in the Marinara file, so picking the option actually sends it.
   2. Defaults: the toggles CC ships ON are the options Marinara's defaultChoices pick.
   3. Rendered parity: for a matrix of settings (defaults, every model patch, the Flash Gate, Character Hold, the
-     hardener, adult modes, tags and Reduce Reasoning, the system-role twin), the rendered system block and the
+     hardener, adult modes, tags and the four Reduce Reasoning leashes, the system-role twin), the rendered system block and the
      post-history block match.
 
 Usage: python3 tools/marinara_parity.py [--show N]        (the two Base pairs: full and Chibi)
@@ -66,9 +66,10 @@ TOGGLE_MAP = [
     ('👹 Demons of Delusion Small Gemini Jailbreak', 'logic_core', 'JAILBREAK_GEMINI'),
     ('👹 Demons of Delusion Small Claude Jailbreak', 'logic_core', 'JAILBREAK_CLAUDE'),
     ('🏷️ Logic Core Tags', 'logic_options', 'THINKTAGS'),
-    ('🏷️ Gemini 4 Argon Thinking Tags Enforcer', 'logic_options', 'THOUGHTTAGS'),
-    ('Reduce Reasoning (Gemini 4 HNC)', 'logic_options', 'LEASH'),
-    ('Reduce Reasoning', 'logic_options', 'REDUCE'),
+    ('Reduce Reasoning (Douyin Edition)', 'logic_options', 'REDUCE'),
+    ("IReallyDon'tCare's Reduce Reasoning", 'logic_options', 'LEASH'),
+    ('Reduce Reasoning (Legacy Edition)', 'logic_options', 'LEGACY'),
+    ('Reduce Reasoning (MiniMax M4)', 'logic_options', 'M4'),
 ]
 # CC entries that are notes for the user, markers, or host plumbing, with no Marinara choice of their own.
 NO_CHOICE = ('🌳', '🌿', '🍃', '⚡', '📖', '🪞', '🚪', 'Post-History Instructions', 'Enhance Definitions')
@@ -77,7 +78,7 @@ MULTI = {'core_modules', 'world_engine', 'logic_options'}
 
 def cc_toggle(name):
     """The choice for one CC entry: the longest TOGGLE_MAP prefix that matches the whole name or a name followed by a
-    space or a parenthesis, so 'Reduce Reasoning' never claims 'Reduce Reasoning (Gemini 4 HNC)'."""
+    space or a parenthesis, so a shorter prefix never claims an entry with a longer name."""
     best = None
     for prefix, var, value in TOGGLE_MAP:
         if name == prefix or name.startswith(prefix + ' ') or name.startswith(prefix + ' (') or \
@@ -340,10 +341,14 @@ MATRIX = [
     ('Character Hold', {'🧷': True}),
     ('hardener', {'🧪': True}),
     ('tags', {'🏷️ Logic Core Tags': True}),
-    ('Argon tags', {'🏷️ Gemini 4 Argon': True}),
-    ('reduce', {'Reduce Reasoning': True}),
-    ('tags + reduce', {'🏷️ Logic Core Tags': True, 'Reduce Reasoning': True}),
-    ('leash', {'Reduce Reasoning (Gemini 4 HNC)': True}),
+    ('reduce', {'Reduce Reasoning (Douyin Edition)': True}),
+    ('tags + reduce', {'🏷️ Logic Core Tags': True, 'Reduce Reasoning (Douyin Edition)': True}),
+    ("IReallyDon'tCare's leash", {"IReallyDon'tCare's Reduce Reasoning": True}),
+    ('tags + IReallyDon\'tCare\'s leash', {'🏷️ Logic Core Tags': True, "IReallyDon'tCare's Reduce Reasoning": True}),
+    ('legacy leash', {'Reduce Reasoning (Legacy Edition)': True}),
+    ('tags + legacy leash', {'🏷️ Logic Core Tags': True, 'Reduce Reasoning (Legacy Edition)': True}),
+    ('MiniMax M4 leash', {'Reduce Reasoning (MiniMax M4)': True}),
+    ('tags + MiniMax M4 leash', {'🏷️ Logic Core Tags': True, 'Reduce Reasoning (MiniMax M4)': True}),
     ('system-role twin', {'🧠 The Logic Core (system-role twin)': True, '🧠 The Logic Core': False}),
     ('Fate only', {'🥰': False}),
     ('Bonds only', {'🎲': False}),
@@ -361,8 +366,9 @@ def random_matrix(cc, n, seed=20261125):
     names = sorted({(x.get('name') or '') for x in cc['prompts']})
     plans = ['🧠 The Logic Core', '🧠 The Logic Core (system-role twin)', None] + [n for n in names if 'Demons of Delusion' in n]
     patches = [None] + [p for p in PATCHES if p in names] + ['GEMINI38']
-    tags = [None, '🏷️ Logic Core Tags', '🏷️ Gemini 4 Argon']
-    reduces = [None, 'Reduce Reasoning', 'Reduce Reasoning (Gemini 4 HNC)']
+    tags = [None, '🏷️ Logic Core Tags']
+    reduces = [None, 'Reduce Reasoning (Douyin Edition)', "IReallyDon'tCare's Reduce Reasoning", 'Reduce Reasoning (Legacy Edition)',
+               'Reduce Reasoning (MiniMax M4)']
     addons = ['🔞', '😈', '🐺', '🔦', '🧷', '🧪']
     shipped = ['👀', '🎬', '🎭', '🖋️', '👃', '⏰', '🎲', '🥰']
     out = []
@@ -453,7 +459,7 @@ def check_pair(cc_path, mar_path, show=6, assume_enabled=False, random_n=0):
                    (f'{jb} + tags + adult/freaky, Hold, Flash', {**off, **rich, '🏷️ Logic Core Tags': True}),
                    (f'{jb} + DeepSeek + hardener', {**off, '🩹 Model Patch: DeepSeek': True, '🧪': True}),
                    (f'{jb} + GLM + Bonds only', {**off, '🩹 Model Patch: GLM': True, '🎲': False}),
-                   (f'{jb} + Argon tags + Fate only', {**off, '🏷️ Gemini 4 Argon': True, '🥰': False})]
+                   (f'{jb} + leash + Fate only', {**off, "IReallyDon'tCare's Reduce Reasoning": True, '🥰': False})]
     if random_n:
         matrix += random_matrix(cc, random_n)
     clean = 0

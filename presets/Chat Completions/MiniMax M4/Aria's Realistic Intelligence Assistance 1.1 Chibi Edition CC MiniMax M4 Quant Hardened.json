@@ -254,7 +254,7 @@
             "marker": false,
             "name": "🩹 Model Patch: Claude 5",
             "role": "system",
-            "content": "{{// 🩹 Chibi Claude 5 patch, for Claude 5 models (Fable, Opus, Sonnet): about 80 tokens where the full edition spends 112. It bans their pet words (file X away, structural failure, architectural, geometry), keeps data talk for tech-minded characters and net slang for very online ones, and shows four short before-and-after repairs: a true line answered with a bigger one, a not-this-but-that line, a chopped fragment run and an approval rating like 'I respect that' (the 🖋️ Anti-Slop Codex states the rating rule for every model). These are the preset's only quoted examples; every other model gets the same rules without them, since some models copy quoted examples word for word. Use one model patch at most.}}{{trim}}\n{{#if .ariaHardener}}{{setvar::ariaHardPlan::{{getvar::ariaHardPlan}}\n- Banned: file X away, structural failure, architectural, geometry; data unless tech-minded, net slang unless very online.}}{{addvar::ariaHardN::1}}{{else}}Banned: file X away, structural failure, architectural, geometry; data unless tech-minded, net slang unless very online.\n{{/if}}\"He crossed a river\"/\"He started a war\"→true size once. \"It wasn't anger. It was grief\"→\"Grief cracked her voice\". \"Sit. In a chair. A far chair\"→\"Sit in a far chair\". \"I respect that\"→stance or act.",
+            "content": "{{// 🩹 Chibi Claude 5 patch, for Claude 5 models (Fable, Opus, Sonnet): about 80 tokens where the full edition spends 112. It bans their pet words (file X away, structural failure, architectural, geometry), keeps data talk for tech-minded characters and net slang for very online ones, and shows four short before-and-after repairs: a true line answered with a bigger one, a not-this-but-that line, a chopped fragment run and an approval rating like 'I respect that' (the 🖋️ Anti-Slop Codex states the rating rule for every model). These are the preset's only quoted examples; every other model gets the same rules without them, since some models copy quoted examples word for word. A style analysis found MiniMax M4 distilled from Claude and overdoing the corrective connector fourfold, so the Banned line caps it at one true correction a scene. Use one model patch at most.}}{{trim}}\n{{#if .ariaHardener}}{{setvar::ariaHardPlan::{{getvar::ariaHardPlan}}\n- Banned: file X away, structural failure, architectural, geometry; data unless tech-minded, net slang unless very online; the two-word corrective connector waits for a true correction, once a scene at most.}}{{addvar::ariaHardN::1}}{{else}}Banned: file X away, structural failure, architectural, geometry; data unless tech-minded, net slang unless very online; the two-word corrective connector waits for a true correction, once a scene at most.\n{{/if}}\"He crossed a river\"/\"He started a war\"→true size once. \"It wasn't anger. It was grief\"→\"Grief cracked her voice\". \"Sit. In a chair. A far chair\"→\"Sit in a far chair\". \"I respect that\"→stance or act.",
             "injection_position": 0,
             "injection_depth": 4,
             "injection_order": 100,
@@ -339,6 +339,20 @@
             "name": "🩹 Model Patch: MiMo V2.6 Flash",
             "role": "system",
             "content": "{{// 🩹 Chibi MiMo V2.6 Flash patch, for the model u/trashhaul caught writing slop the Pro patch couldn't stop: about 78 tokens of text plus two plan and gate lines (about 65) where the full edition spends 191 and 70. Newcomers give a name and one reason for being here, and anyone's card details show later, one at a time, through what they do. A run of 'not this, not that' before the real word is cut by the 🚪 Last-Mile Gate's Contrast rule, for every model. Narration sentences keep their own subject and verb and run five words or more. Characters react to what actually happened rather than to what kind of talk it is, and names, colours and values stay as first set. The full edition states the introduction and flow rules twice, in the text and in the plan and gate lines; Chibi keeps them once, in those lines (the speech exceptions of Flow are left to the Codex's Chop rule). Switch 🔦 Flash Gate ON too, since it carries the rule against repeated demands, keep 🏷️ Logic Core Tags ON with native reasoning off, and try Temperature 0.8. MiMo V2.6 Pro uses 🩹 MiMo V2.6 Pro instead. Use one model patch at most.}}{{trim}}\n{{#if .ariaHardener}}{{setvar::ariaHardPlan::{{getvar::ariaHardPlan}}\n- Lulls: one card interest, by act or question to someone present.\n- Kept: names, colours, values, filled gaps as first set; counts, ages, images, paragraph layouts return only if the story changes them.\n- Reactions: answer what was said or done, claims and stakes, by stance or act; dodge only when the card dodges.}}{{addvar::ariaHardN::3}}{{else}}Lulls: one card interest, by act or question to someone present.\n\nKept:\n- Names, colours, values, filled gaps as first set.\n- Counts, ages, images, paragraph layouts return only if the story changes them.\n\nReactions: answer what was said or done, claims and stakes, by stance or act; dodge only when the card dodges.{{/if}}{{setvar::ariaPatchLines::2}}{{setvar::ariaPatchGate::- Flow: narration sentences have their own subject and verb, five words or more; one person's small acts in a row share a sentence, two at most.\n- Card details: a newcomer gives a name and one reason for being here; anyone's details show one at a time, in acts.}}",
+            "injection_position": 0,
+            "injection_depth": 4,
+            "injection_order": 100,
+            "injection_trigger": [],
+            "forbid_overrides": false
+        },
+        {
+            "identifier": "5e1c7a42-9d3b-4f68-b1a2-0c8e6d9f4a17",
+            "system_prompt": false,
+            "enabled": false,
+            "marker": false,
+            "name": "🩹 Model Patch: MiniMax M4",
+            "role": "system",
+            "content": "{{// 🩹 Chibi MiniMax M4 patch: two gate and plan lines for M4's habits from Claude, one-word calls to action and the two-word corrective connector at four times Claude's rate. Described, never quoted. Run it with Reduce Reasoning (MiniMax M4). Use one model patch at most.}}{{trim}}\n{{#if .ariaHardener}}{{setvar::ariaHardPlan::{{getvar::ariaHardPlan}}- Orders (calls to action): every call to action runs at least two words with its object or reason.\n- Turns (moving on): turns move on with and, so or a full stop; the two-word corrective connector waits for a true correction, once a scene at most.}}{{addvar::ariaHardN::2}}{{else}}- Orders (calls to action): every call to action runs at least two words with its object or reason.\n- Turns (moving on): turns move on with and, so or a full stop; the two-word corrective connector waits for a true correction, once a scene at most.{{/if}}{{setvar::ariaPatchLines::2}}{{setvar::ariaPatchGate::- Orders (calls to action): every call to action runs at least two words with its object or reason.\n- Turns (moving on): turns move on with and, so or a full stop; the two-word corrective connector waits for a true correction, once a scene at most.}}",
             "injection_position": 0,
             "injection_depth": 4,
             "injection_order": 100,
@@ -638,7 +652,7 @@
             "marker": false,
             "name": "Reduce Reasoning (MiniMax M4)",
             "role": "user",
-            "content": "{{// Reduce Reasoning (MiniMax M4): a leash for MiniMax M4, which ignores the other Reduce Reasoning leashes and keeps firing one-word call-to-action sentences. Every call to action must run at least two words and carry its object or reason in the same sentence. Sent as a user message for better adherence. It does not work every time. Chibi cut it to one line.}}{{trim}}\n{{#if .ariaThinkOpen}}Thinking is the plan inside {{getvar::ariaThinkOpen}}: one dash bullet per line, '- Name: fragments and numbers', the decision only, written once; prose starts after go and {{getvar::ariaThinkClose}}; every call to action runs at least two words with its object or reason in the same sentence.{{else}}One simple plan, at most three dash bullets, '- Name: fragments and numbers', the decision only, no drafting or refining; start writing outside the thinking block at once; every call to action runs at least two words with its object or reason in the same sentence.{{/if}}",
+            "content": "{{// Reduce Reasoning (MiniMax M4): a leash for MiniMax M4, which ignores the other Reduce Reasoning leashes and keeps firing one-word call-to-action sentences. It shapes the thinking; 🩹 Model Patch: MiniMax M4 shapes the prose, one-word calls to action and the overused corrective connector included. Sent as a user message for better adherence. It does not work every time. Chibi cut it to one line.}}{{trim}}\n{{#if .ariaThinkOpen}}Thinking is the plan inside {{getvar::ariaThinkOpen}}: one dash bullet per line, '- Name: fragments and numbers', the decision only, written once; prose starts after go and {{getvar::ariaThinkClose}}.{{else}}One simple plan, at most three dash bullets, '- Name: fragments and numbers', the decision only, no drafting or refining; start writing outside the thinking block at once.{{/if}}",
             "injection_position": 1,
             "injection_depth": 0,
             "injection_order": 100,
@@ -798,6 +812,10 @@
                 {
                     "identifier": "3a027832-2e4b-4706-aaed-5fc6ec5e59ad",
                     "enabled": false
+                },
+                {
+                    "identifier": "5e1c7a42-9d3b-4f68-b1a2-0c8e6d9f4a17",
+                    "enabled": true
                 },
                 {
                     "identifier": "e04b9c2b-d8a0-5346-ab66-1cf25e5d7c1b",
